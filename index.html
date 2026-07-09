@@ -3,186 +3,190 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Calculadora de Plan de Carga | NLA LoadPlan Clone</title>
-    <!-- Tailwind CSS para el diseño -->
+    <title>NLA - Export Load Plan Portal</title>
     <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
-<body class="bg-slate-100 text-slate-800 font-sans min-h-screen p-4 md:p-8">
+<body class="bg-slate-100 font-sans h-screen flex flex-col">
 
-    <div class="max-w-5xl mx-auto">
-        <!-- Encabezado -->
-        <header class="bg-indigo-900 text-white p-6 rounded-2xl shadow-md mb-8 flex flex-col md:flex-row justify-between items-center gap-4">
-            <div>
-                <h1 class="text-3xl font-black tracking-tight">📦 NLA <span class="text-indigo-400">LoadPlan</span></h1>
-                <p class="text-sm text-indigo-200 mt-1">Optimización de espacio y peso para contenedores y camiones.</p>
-            </div>
-            <div class="bg-indigo-800 px-4 py-2 rounded-xl border border-indigo-700 text-xs font-mono">
-                Estado: Listo para calcular
-            </div>
-        </header>
-
-        <div class="grid lg:grid-cols-3 gap-8">
-            
-            <!-- COLUMNA 1 & 2: INPUTS DE DATOS -->
-            <div class="lg:col-span-2 space-y-6">
-                
-                <!-- Paso 1: Datos del Contenedor -->
-                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
-                    <h2 class="text-lg font-bold text-slate-700 mb-4 flex items-center gap-2">
-                        <span class="bg-indigo-100 text-indigo-700 w-6 h-6 rounded-full flex items-center justify-center text-xs">1</span>
-                        Dimensiones del Contenedor / Camión
-                    </h2>
-                    <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
-                        <div>
-                            <label class="block text-xs font-semibold text-slate-500 uppercase mb-1">Largo (m)</label>
-                            <input type="number" id="contLargo" value="12.03" step="0.01" class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-indigo-500 outline-none font-medium">
-                        </div>
-                        <div>
-                            <label class="block text-xs font-semibold text-slate-500 uppercase mb-1">Ancho (m)</label>
-                            <input type="number" id="contAncho" value="2.35" step="0.01" class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-indigo-500 outline-none font-medium">
-                        </div>
-                        <div>
-                            <label class="block text-xs font-semibold text-slate-500 uppercase mb-1">Alto (m)</label>
-                            <input type="number" id="contAlto" value="2.69" step="0.01" class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-indigo-500 outline-none font-medium">
-                        </div>
-                        <div>
-                            <label class="block text-xs font-semibold text-slate-500 uppercase mb-1">Capacidad Máx (kg)</label>
-                            <input type="number" id="contPesoMax" value="26000" class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-indigo-500 outline-none font-medium text-amber-600 font-bold">
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Paso 2: Datos de la Carga -->
-                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
-                    <h2 class="text-lg font-bold text-slate-700 mb-4 flex items-center gap-2">
-                        <span class="bg-indigo-100 text-indigo-700 w-6 h-6 rounded-full flex items-center justify-center text-xs">2</span>
-                        Dimensiones de la Mercancía (Caja / Palet)
-                    </h2>
-                    <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
-                        <div>
-                            <label class="block text-xs font-semibold text-slate-500 uppercase mb-1">Largo (m)</label>
-                            <input type="number" id="cargaLargo" value="1.20" step="0.01" class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-indigo-500 outline-none font-medium">
-                        </div>
-                        <div>
-                            <label class="block text-xs font-semibold text-slate-500 uppercase mb-1">Ancho (m)</label>
-                            <input type="number" id="cargaAncho" value="0.80" step="0.01" class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-indigo-500 outline-none font-medium">
-                        </div>
-                        <div>
-                            <label class="block text-xs font-semibold text-slate-500 uppercase mb-1">Alto (m)</label>
-                            <input type="number" id="cargaAlto" value="1.60" step="0.01" class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-indigo-500 outline-none font-medium">
-                        </div>
-                        <div>
-                            <label class="block text-xs font-semibold text-slate-500 uppercase mb-1">Peso Unitario (kg)</label>
-                            <input type="number" id="cargaPeso" value="450" class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-indigo-500 outline-none font-medium text-indigo-600 font-bold">
-                        </div>
-                    </div>
-
-                    <button onclick="calcularPlanDeCarga()" class="w-full mt-6 bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-4 rounded-xl transition shadow-md shadow-indigo-200 flex items-center justify-center gap-2">
-                        📊 Calcular Plan de Carga
-                    </button>
-                </div>
-
-            </div>
-
-            <!-- COLUMNA 3: RESULTADOS -->
-            <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 flex flex-col justify-between">
-                <div>
-                    <h2 class="text-lg font-bold text-slate-700 mb-6 flex items-center gap-2">
-                        📋 Resumen del Plan
-                    </h2>
-                    
-                    <div class="space-y-4">
-                        <div class="p-4 bg-slate-50 rounded-xl border border-slate-100">
-                            <span class="text-xs text-slate-400 font-bold uppercase tracking-wider block">Máximo de piezas por Volumen</span>
-                            <span id="resUnidadesVol" class="text-3xl font-black text-slate-700">0</span> <span class="text-sm font-semibold text-slate-500">unidades</span>
-                        </div>
-
-                        <div class="p-4 bg-slate-50 rounded-xl border border-slate-100">
-                            <span class="text-xs text-slate-400 font-bold uppercase tracking-wider block">Máximo de piezas por Peso</span>
-                            <span id="resUnidadesPeso" class="text-3xl font-black text-slate-700">0</span> <span class="text-sm font-semibold text-slate-500">unidades</span>
-                        </div>
-
-                        <div class="p-4 bg-amber-50 rounded-xl border border-amber-100">
-                            <span class="text-xs text-amber-700 font-bold uppercase tracking-wider block">Límite Real Permitido</span>
-                            <span id="resUnidadesReales" class="text-4xl font-black text-amber-600">0</span> <span class="text-sm font-bold text-amber-700">unidades</span>
-                            <p class="text-[10px] text-amber-600 mt-1 font-medium">*Considera el espacio físico sin sobrepasar el peso máximo.</p>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="mt-6 pt-4 border-t border-slate-100 space-y-2 text-xs text-slate-500 font-medium">
-                    <div class="flex justify-between">
-                        <span>Volumen Contenedor:</span>
-                        <span id="volCont" class="font-bold">0.00 m³</span>
-                    </div>
-                    <div class="flex justify-between">
-                        <span>Volumen Ocupado:</span>
-                        <span id="volOcupado" class="font-bold text-indigo-600">0.00 m³</span>
-                    </div>
-                    <div class="flex justify-between">
-                        <span>Peso Total de la Carga:</span>
-                        <span id="pesoTotalCarga" class="font-bold text-amber-600">0 kg</span>
-                    </div>
-                </div>
-            </div>
-
+    <!-- BARRA SUPERIOR -->
+    <header class="bg-[#1e293b] text-white px-6 py-3 flex justify-between items-center shadow-md">
+        <div class="flex items-center space-x-4">
+            <span class="text-xl font-bold tracking-wider border-r border-slate-600 pr-4">NLA</span>
+            <h1 class="text-sm font-medium text-slate-300">Export Load Plan Portal</h1>
         </div>
+        <div class="flex items-center space-x-4 text-xs text-slate-400">
+            <span>40ft HC • Max 20 pallets/container</span>
+            <button class="bg-[#7c3aed] hover:bg-[#6d28d9] text-white font-semibold px-4 py-2 rounded flex items-center space-x-2 transition shadow">
+                <i class="fa-solid fa-calculator"></i>
+                <span>Floor Load Calculator</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- CONTENIDO PRINCIPAL (Panel Lateral + Tablas) -->
+    <div class="flex flex-1 overflow-hidden">
+        
+        <!-- SIDEBAR DE CONFIGURACIÓN -->
+        <aside class="w-80 bg-white border-r border-slate-200 p-4 overflow-y-auto flex flex-col space-y-6 text-sm text-slate-700">
+            
+            <!-- 1. Production Order -->
+            <div>
+                <h3 class="font-bold text-xs uppercase tracking-wider text-slate-400 mb-2">1 • PRODUCTION ORDER</h3>
+                <div class="border-2 border-dashed border-slate-300 rounded-lg p-6 text-center cursor-pointer hover:bg-slate-50 transition">
+                    <i class="fa-solid fa-folder-open text-amber-400 text-3xl mb-2"></i>
+                    <p class="font-medium text-xs text-slate-600">Click or drag Excel here</p>
+                    <p class="text-[10px] text-slate-400 mt-1">Delivery • MPO • Item number • Size • Quantity</p>
+                </div>
+            </div>
+
+            <!-- 2. Quality Reduction -->
+            <div>
+                <h3 class="font-bold text-xs uppercase tracking-wider text-slate-400 mb-2">2 • FIRST QUALITY REDUCTION</h3>
+                <div class="space-y-3">
+                    <div>
+                        <label class="text-xs font-semibold text-slate-500">% IRR</label>
+                        <input type="number" value="0.5" class="w-full mt-1 border border-slate-300 rounded px-3 py-1.5 focus:outline-none focus:border-indigo-500">
+                    </div>
+                    <div>
+                        <label class="text-xs font-semibold text-slate-500">% Scrap</label>
+                        <input type="number" value="0.5" class="w-full mt-1 border border-slate-300 rounded px-3 py-1.5 focus:outline-none focus:border-indigo-500">
+                    </div>
+                    <p class="text-xs font-bold text-emerald-600 mt-1">Reduction: 1.30% → 98.70% FQ</p>
+                </div>
+            </div>
+
+            <!-- 3. Pallet Config -->
+            <div>
+                <h3 class="font-bold text-xs uppercase tracking-wider text-slate-400 mb-2">3 • PALLET CONFIG</h3>
+                <div class="grid grid-cols-2 gap-2 mb-3">
+                    <div>
+                        <label class="text-xs font-semibold text-slate-500">Boxes/row</label>
+                        <input type="number" value="5" class="w-full mt-1 border border-slate-300 rounded px-3 py-1.5">
+                    </div>
+                    <div>
+                        <label class="text-xs font-semibold text-slate-500">Target Height (in)</label>
+                        <input type="number" value="98" class="w-full mt-1 border border-slate-300 rounded px-3 py-1.5">
+                    </div>
+                </div>
+                <label class="text-xs font-semibold text-slate-500">Pallet grouping priority</label>
+                <select class="w-full mt-1 border border-slate-300 rounded px-3 py-1.5 bg-white">
+                    <option>SKU (Item + Size) — default</option>
+                </select>
+            </div>
+
+            <!-- 4. Generate -->
+            <div class="pt-4 border-t border-slate-100 space-y-2">
+                <button class="w-full bg-[#0284c7] hover:bg-[#0369a1] text-white font-bold py-2.5 rounded shadow flex items-center justify-center space-x-2 transition">
+                    <i class="fa-solid fa-gear"></i>
+                    <span>Generate Load Plan</span>
+                </button>
+                <button class="w-full bg-[#a7f3d0] text-[#065f46] font-bold py-2 rounded flex items-center justify-center space-x-2 cursor-not-allowed opacity-75">
+                    <i class="fa-solid fa-download"></i>
+                    <span>Download Excel</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- AREA DE TRABAJO (Pestañas y Tablas) -->
+        <main class="flex-1 p-6 overflow-y-auto flex flex-col space-y-4">
+            
+            <!-- NAVEGACIÓN DE PESTAÑAS -->
+            <nav class="flex space-x-6 border-b border-slate-200 text-sm font-medium">
+                <button class="border-b-2 border-indigo-600 text-indigo-600 pb-2 px-1 flex items-center space-x-2">
+                    <i class="fa-solid fa-database text-amber-600"></i>
+                    <span>Reference Data</span>
+                </button>
+                <button class="text-slate-500 hover:text-slate-700 pb-2 px-1 flex items-center space-x-2">
+                    <i class="fa-solid fa-file-lines"></i>
+                    <span>Order Preview</span>
+                </button>
+                <button class="text-slate-500 hover:text-slate-700 pb-2 px-1 flex items-center space-x-2">
+                    <i class="fa-solid fa-truck-ramp-box"></i>
+                    <span>Load Plan</span>
+                </button>
+            </nav>
+
+            <!-- CONTENEDOR DE TABLAS (BOX-PER-CARTON & CARTON DIMENSIONS) -->
+            <div class="grid grid-cols-1 xl:grid-cols-2 gap-6">
+                
+                <!-- TABLA 1: BOX-PER-CARTON -->
+                <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-4">
+                    <div class="flex justify-between items-center mb-3">
+                        <div>
+                            <h2 class="font-bold text-slate-800 text-sm uppercase">Box-Per-Carton</h2>
+                            <p class="text-xs text-slate-400">1,437 records • Rows with no Carton # are incomplete.</p>
+                        </div>
+                        <div class="flex space-x-1 text-xs">
+                            <button class="border border-slate-200 px-2.5 py-1 rounded bg-slate-50 text-slate-500"><i class="fa-solid fa-lock"></i> Locked</button>
+                            <button class="border border-slate-200 px-2.5 py-1 rounded bg-slate-50 text-slate-500"><i class="fa-solid fa-arrow-down"></i></button>
+                            <button class="border border-slate-200 px-2.5 py-1 rounded bg-slate-50 text-slate-600 font-medium">Edit</button>
+                            <button class="bg-sky-50 text-sky-600 px-2.5 py-1 rounded font-medium border border-sky-200"><i class="fa-solid fa-arrow-up-from-bracket"></i> Upload</button>
+                        </div>
+                    </div>
+                    <input type="text" placeholder="Filter Item # or Size..." class="w-full border border-slate-200 rounded px-3 py-1.5 text-xs mb-3 focus:outline-none focus:border-slate-400">
+                    
+                    <div class="overflow-x-auto border border-slate-200 rounded-lg">
+                        <table class="w-full text-left text-xs text-slate-600">
+                            <thead class="bg-[#0f172a] text-white text-[11px] uppercase">
+                                <tr>
+                                    <th class="p-2.5">Item #</th>
+                                    <th class="p-2.5">Size</th>
+                                    <th class="p-2.5">Carton #</th>
+                                    <th class="p-2.5">PCS/FC</th>
+                                    <th class="p-2.5">Wt (lbs)</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-200">
+                                <tr class="hover:bg-slate-50"><td class="p-2.5 font-medium">1510</td><td class="p-2.5">XS</td><td class="p-2.5">12</td><td class="p-2.5">72</td><td class="p-2.5 text-slate-400">—</td></tr>
+                                <tr class="hover:bg-slate-50"><td class="p-2.5 font-medium">1530</td><td class="p-2.5">XS</td><td class="p-2.5">4</td><td class="p-2.5">72</td><td class="p-2.5 text-slate-400">—</td></tr>
+                                <tr class="hover:bg-slate-50"><td class="p-2.5 font-medium">1533</td><td class="p-2.5">XS</td><td class="p-2.5">12</td><td class="p-2.5">72</td><td class="p-2.5 text-slate-400">—</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- TABLA 2: CARTON DIMENSIONS -->
+                <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-4">
+                    <div class="flex justify-between items-center mb-3">
+                        <div>
+                            <h2 class="font-bold text-slate-800 text-sm uppercase">Carton Dimensions</h2>
+                            <p class="text-xs text-slate-400">CBM = ext L×W×H (in³ × 0.0000163871).</p>
+                        </div>
+                        <div class="flex space-x-1 text-xs">
+                            <button class="border border-slate-200 px-2.5 py-1 rounded bg-slate-50 text-slate-500"><i class="fa-solid fa-lock"></i> Locked</button>
+                            <button class="border border-slate-200 px-2.5 py-1 rounded bg-slate-50 text-slate-500"><i class="fa-solid fa-arrow-down"></i></button>
+                            <button class="border border-slate-200 px-2.5 py-1 rounded bg-slate-50 text-slate-600 font-medium">Edit</button>
+                            <button class="bg-sky-50 text-sky-600 px-2.5 py-1 rounded font-medium border border-sky-200"><i class="fa-solid fa-arrow-up-from-bracket"></i> Upload</button>
+                        </div>
+                    </div>
+                    <div class="h-[36px]"></div> <!-- Espaciador para alinear con la otra tabla -->
+                    
+                    <div class="overflow-x-auto border border-slate-200 rounded-lg">
+                        <table class="w-full text-left text-xs text-slate-600">
+                            <thead class="bg-[#0f172a] text-white text-[11px] uppercase">
+                                <tr>
+                                    <th class="p-2.5">Carton #</th>
+                                    <th class="p-2.5">L int</th>
+                                    <th class="p-2.5">W int</th>
+                                    <th class="p-2.5">H int</th>
+                                    <th class="p-2.5">L ext</th>
+                                    <th class="p-2.5">W ext</th>
+                                    <th class="p-2.5">H ext</th>
+                                    <th class="p-2.5 text-emerald-400">CBM</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-200">
+                                <tr class="hover:bg-slate-50"><td class="p-2.5 font-bold">1</td><td class="p-2.5">21</td><td class="p-2.5">15½</td><td class="p-2.5">9½</td><td class="p-2.5">21½</td><td class="p-2.5">16</td><td class="p-2.5">10</td><td class="p-2.5 font-bold text-emerald-600">0.05637</td></tr>
+                                <tr class="hover:bg-slate-50"><td class="p-2.5 font-bold">2</td><td class="p-2.5">23</td><td class="p-2.5">16½</td><td class="p-2.5">10</td><td class="p-2.5">23½</td><td class="p-2.5">17</td><td class="p-2.5">10½</td><td class="p-2.5 font-bold text-emerald-600">0.06874</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </div>
+        </main>
     </div>
 
-    <!-- LÓGICA DE CÁLCULO LOGÍSTICO -->
-    <script>
-        function calcularPlanDeCarga() {
-            // 1. Obtener valores del contenedor
-            const cLargo = parseFloat(document.getElementById('contLargo').value);
-            const cAncho = parseFloat(document.getElementById('contAncho').value);
-            const cAlto = parseFloat(document.getElementById('contAlto').value);
-            const cPesoMax = parseFloat(document.getElementById('contPesoMax').value);
-
-            // 2. Obtener valores de la carga
-            const pLargo = parseFloat(document.getElementById('cargaLargo').value);
-            const pAncho = parseFloat(document.getElementById('cargaAncho').value);
-            const pAlto = parseFloat(document.getElementById('cargaAlto').value);
-            const pPeso = parseFloat(document.getElementById('cargaPeso').value);
-
-            // Validar que no haya campos vacíos o en cero
-            if ([cLargo, cAncho, cAlto, cPesoMax, pLargo, pAncho, pAlto, pPeso].some(val => isNaN(val) || val <= 0)) {
-                alert("Por favor, llena todos los campos con números mayores a 0.");
-                return;
-            }
-
-            // 3. CÁLCULO DE VOLUMEN (Orientación básica en cuadrícula)
-            // Cuántos caben a lo largo, a lo ancho y a lo alto
-            const enLargo = Math.floor(cLargo / pLargo);
-            const enAncho = Math.floor(cAncho / pAncho);
-            const enAlto = Math.floor(cAlto / pAlto);
-            
-            // Total de unidades físicas que caben por espacio
-            const totalUnidadesVolumen = enLargo * enAncho * enAlto;
-
-            // 4. CÁLCULO POR PESO LÍMITE
-            const totalUnidadesPeso = Math.floor(cPesoMax / pPeso);
-
-            // 5. LÍMITE REAL (El menor entre lo que cabe físicamente y lo que aguanta el camión)
-            const unidadesReales = Math.min(totalUnidadesVolumen, totalUnidadesPeso);
-
-            // Metros cúbicos individuales y totales
-            const volContenedor = cLargo * cAncho * cAlto;
-            const volCajaIndividual = pLargo * pAncho * pAlto;
-            const volCargaTotal = unidadesReales * volCajaIndividual;
-            const pesoCargaTotal = unidadesReales * pPeso;
-
-            // 6. MOSTRAR RESULTADOS EN PANTALLA
-            document.getElementById('resUnidadesVol').innerText = totalUnidadesVolumen;
-            document.getElementById('resUnidadesPeso').innerText = totalUnidadesPeso;
-            document.getElementById('resUnidadesReales').innerText = unidadesReales;
-            
-            document.getElementById('volCont').innerText = volContenedor.toFixed(2) + " m³";
-            document.getElementById('volOcupado').innerText = volCargaTotal.toFixed(2) + " m³";
-            document.getElementById('pesoTotalCarga').innerText = pesoCargaTotal.toLocaleString() + " kg";
-        }
-
-        // Ejecutar cálculo automático al cargar la página por primera vez
-        window.onload = calcularPlanDeCarga;
-    </script>
 </body>
 </html>
